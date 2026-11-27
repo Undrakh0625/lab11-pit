@@ -42,14 +42,14 @@ JaCoCo-оор кодын мөрийн хамралт 100% (25/25) гарч ба�
 
 | Мөр | Mutator (PIT-ийн бодит гаралт) | Тоо | Ангилал | Арга хэмжээ ба Үндэслэл |
 | :--- | :--- | :---: | :--- | :--- |
-| 20 | `ConditionalsBoundaryMutator` (`< 0`, `> 100`), `RemoveConditionalMutator_ORDER_IF` / `_ELSE` | 4 | Тест дутуу | `0` болон `100` гэсэн яг зааг утгуудыг шалгах тест нэмнэ; зан төлөв өөрчилдөг тул тест дутуу. |
+| 20 | `ConditionalsBoundaryMutator` (`< 0`, `> 100`) | 2 | Тест дутуу | `0` болон `100` гэсэн яг зааг утгуудыг шалгах тест нэмнэ; зан төлөв өөрчилдөг тул тест дутуу. |
 | 23–26 | `ConditionalsBoundaryMutator` (`>=` → `>`), `RemoveConditionalMutator_ORDER_IF` / `_ELSE`, `EmptyObjectReturnValsMutator` | 16 | Тест дутуу | `assertEquals("A".."D", ...)` болгож, `90/89.99`, `80/79.99`, `70/69.99`, `60/59.99` зааг тест нэмнэ; тест дутуу. |
 | 27 | `EmptyObjectReturnValsMutator` (`"F"` → `""`) | 1 | Тест дутуу | `assertEquals("F", ...)` болгож засна; буцаах утгыг өөрчилдөг тул тест дутуу. |
-| 36–41 | `SwitchMutator`, `MathMutator` (`+=` → `-=`) | 2 | Тест дутуу | `gpa`-ийн утгыг яг тоон утгаар нь (`assertEquals`) шалгаж, бүх үсгэн дүнгийн салааг шалгана; тест дутуу. |
-| 44 | `MathMutator` (`/` → `*`), `PrimitiveReturnsMutator` (`0.0d`) | 2 | Тест дутуу | Дундаж голчийг яг тоон утгаар (`assertEquals`) шалгана; тест дутуу. |
-| 48 | `ConditionalsBoundaryMutator` (`< 0`, `> 4`), `RemoveConditionalMutator_ORDER_IF` / `_ELSE` | 4 | Тест дутуу | `gpa = 0`, `gpa = 4`, `credits = 0` болон сөрөг утгын тест нэмнэ; тест дутуу. |
+| 36–41 | `SwitchMutator` (1), `MathMutator` (`+=` → `-=`, 38 ба 40-р мөр) | 3 | Тест дутуу | `gpa`-ийн утгыг яг тоон утгаар нь (`assertEquals`) шалгаж, бүх үсгэн дүнгийн салааг шалгана; тест дутуу. |
+| 44 | `PrimitiveReturnsMutator` (`0.0d`) | 1 | Тест дутуу | Дундаж голчийг яг тоон утгаар (`assertEquals`) шалгана; тест дутуу. |
+| 48 | `ConditionalsBoundaryMutator` (`gpa < 0`, `credits < 0`), `RemoveConditionalMutator_ORDER_IF` / `_ELSE` (`gpa < 0`) | 3 | Тест дутуу | `gpa = 0`, `credits = 0` болон сөрөг утгын тест нэмнэ; тест дутуу. |
 | 51 | `RemoveConditionalMutator_EQUAL_IF`, `RemoveConditionalMutator_EQUAL_ELSE` | 2 | Тест дутуу | Сахилгын зөрчилтэй үед яг `0` буцаахыг `assertEquals(0, ...)`-ээр шалгана; тест дутуу. |
-| 52–54 | `ConditionalsBoundaryMutator` (`>= 3.8/15`, `>= 3.4/12`, `>= 3.0`), `RemoveConditionalMutator_ORDER_IF` / `_ELSE`, `PrimitiveReturnsMutator` (`100/70/50` → `0`) | 15 | Тест дутуу | `assertEquals(100/70/50, ...)` болгож, `(3.8, 15)`, `(3.4, 12)`, `(3.0, 0)` болон доод зааг тест нэмнэ; тест дутуу. |
+| 52–54 | `ConditionalsBoundaryMutator` (`>= 3.8/15`, `>= 3.4/12`, `>= 3.0`), `RemoveConditionalMutator_ORDER_IF` / `_ELSE`, `PrimitiveReturnsMutator` (`100/70/50` → `0`) | 18 | Тест дутуу | `assertEquals(100/70/50, ...)` болгож, `(3.8, 15)`, `(3.4, 12)`, `(3.0, 0)` болон доод зааг тест нэмнэ; тест дутуу. |
 
 ---
 
@@ -76,7 +76,7 @@ JaCoCo-оор кодын мөрийн хамралт 100% (25/25) гарч ба�
 ### 2. Өөрийн зохиосон Equivalent мутант
 PIT-ийн үүсгэсэн 63 мутант дотор equivalent мутант байгаагүй тул гараар дараах equivalent мутантуудыг зохиож шалгасан:
 - **Жишээ 1 (`gpa()` доторх `default: break;` → `default: total += 0; break;`):** Нийлбэр дээр `0` нэмэх нь `total` хувьсагчийн утга болон буцаах дундаж голчийг ямар ч оролтын үед өөрчлөхгүй тул бүх 9 тест давж (0 уналт), equivalent мутант болох нь батлагдсан.
-- **Жишээ 2 (`gpa()` 31-р мөр дэх `grades.length == 0` → `grades.length <= 0`):** Java дээр массивын урт хэзээ ч сөрөг (`< 0`) байх боломжгүй тул `== 0` болон `<= 0` нөхцөлүүд ямар ч оролтын үед яг ижил үр дүн өгдөг equivalent мутант болно.
+- **Жишээ 2 (`gpa()` 31-р мөр дэх `scores.length == 0` → `scores.length <= 0`):** Java дээр массивын урт хэзээ ч сөрөг (`< 0`) байх боломжгүй тул `== 0` болон `<= 0` нөхцөлүүд ямар ч оролтын үед яг ижил үр дүн өгдөг equivalent мутант болно.
 
 ---
 
